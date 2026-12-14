@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Object difference reporter | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Object difference reporter</h1><p>Compare top-level JSON properties and report changes.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;before&quot;: {
+    &quot;a&quot;: 1
+  },
+  &quot;after&quot;: {
+    &quot;a&quot;: 2,
+    &quot;b&quot;: 3
+  }
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>

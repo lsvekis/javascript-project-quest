@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timeline sorter — JavaScript project 050 | DiscoveryVIP</title><meta name="description" content="Sort timestamped events by their absolute instant."><link rel="canonical" href="https://discoveryvip.com/javascript-project-quest/lessons/050-timeline-sorter.html"><link rel="stylesheet" href="../assets/style.css"></head><body><header class="site-header"><a class="brand" href="https://discoveryvip.com/">Discovery<span>VIP</span></a><nav aria-label="Main navigation"><a href="https://discoveryvip.com/guides.php">All guides</a><a href="../">Workshop</a><a href="../library.html">100 project lessons</a><a href="../help.html">Help</a></nav></header><main class="handbook"><p class="eyebrow">PROJECT 050 · Time and planning</p><h1>Timeline sorter</h1><p class="lead">Sort timestamped events by their absolute instant.</p><div class="actions"><a class="button primary" href="../#project-050">Open editable workshop</a><a class="button" href="../downloads/050-timeline-sorter.zip" download>Download finished source</a></div><h2>Discover & predict</h2><p>Open the finished example, then identify its input, state and output. Before changing anything, write one exact prediction: which value or visible behavior should change, and which should stay the same?</p><h2>Expected reference result</h2><pre>[
+  {
+    &quot;label&quot;: &quot;A&quot;,
+    &quot;at&quot;: &quot;2026-12-14T12:00:00Z&quot;
+  },
+  {
+    &quot;label&quot;: &quot;B&quot;,
+    &quot;at&quot;: &quot;2026-12-14T13:00:00Z&quot;
+  }
+]</pre><h2>Understand the source</h2><h3>Line 12</h3><pre><code>return [...input].sort((a,b)=&gt;Date.parse(a.at)-Date.parse(b.at));</code></pre><p>Orders the array in place using a comparator. Look for a copy when the original order should be preserved.</p><h3>Line 16</h3><pre><code>function renderResult(){</code></pre><p>Declares or updates a value used by this project. Follow where that value is next read and compare its effect with the live result.</p><h3>Line 17</h3><pre><code>const output=document.querySelector(&quot;#output&quot;);</code></pre><p>Finds the existing element by selector so the code can read an input, register events or update output.</p><h3>Line 19</h3><pre><code>const input=JSON.parse(document.querySelector(&quot;#input&quot;).value);</code></pre><p>Finds the existing element by selector so the code can read an input, register events or update output.</p><h3>Line 20</h3><pre><code>output.textContent=JSON.stringify(processInput(input),null,2);</code></pre><p>Writes plain text to the page. Markup in the value is not executed as HTML.</p><h2>Complete commented JavaScript</h2><p>This is the actual finished implementation used by the live preview. Copy the complete folder to keep its markup and styles with it.</p><pre><code>// Sort timestamped events by their absolute instant.
+// Bound sample data before looping. This is a learning demo, not a general schema validator.
+function checkBounds(value,depth=0){
+ if(depth&gt;12)throw new Error(&#x27;Use at most 12 nesting levels&#x27;);
+ if(typeof value===&#x27;number&#x27;&amp;&amp;(!Number.isFinite(value)||Math.abs(value)&gt;1000000))throw new Error(&#x27;Use finite numbers within ±1,000,000&#x27;);
+ if(typeof value===&#x27;string&#x27;&amp;&amp;value.length&gt;20000)throw new Error(&#x27;Text is too long&#x27;);
+ if(value&amp;&amp;typeof value===&#x27;object&#x27;){if(Object.keys(value).length&gt;2000)throw new Error(&#x27;Use at most 2,000 entries&#x27;);Object.values(value).forEach(item=&gt;checkBounds(item,depth+1));}
+}
+
+function processInput(input){
+  checkBounds(input);
+  return [...input].sort((a,b)=&gt;Date.parse(a.at)-Date.parse(b.at));
+}
+
+// Keep pure computation separate from the DOM controller.
+function renderResult(){
+  const output=document.querySelector(&quot;#output&quot;);
+  try {
+    const input=JSON.parse(document.querySelector(&quot;#input&quot;).value);
+    output.textContent=JSON.stringify(processInput(input),null,2);
+  } catch(error){ output.textContent=&quot;Check your input: &quot;+error.message; }
+}
+document.querySelector(&quot;#project-form&quot;).addEventListener(&quot;submit&quot;,event=&gt;{event.preventDefault();renderResult();});
+renderResult();</code></pre><details><summary>Semantic HTML source</summary><pre><code>&lt;h1&gt;Timeline sorter&lt;/h1&gt;&lt;p&gt;Sort timestamped events by their absolute instant.&lt;/p&gt;&lt;form id=&quot;project-form&quot;&gt;&lt;label for=&quot;input&quot;&gt;Sample input (JSON)&lt;/label&gt;&lt;textarea id=&quot;input&quot; spellcheck=&quot;false&quot;&gt;[
+  {
+    &amp;quot;label&amp;quot;: &amp;quot;B&amp;quot;,
+    &amp;quot;at&amp;quot;: &amp;quot;2026-12-14T13:00:00Z&amp;quot;
+  },
+  {
+    &amp;quot;label&amp;quot;: &amp;quot;A&amp;quot;,
+    &amp;quot;at&amp;quot;: &amp;quot;2026-12-14T12:00:00Z&amp;quot;
+  }
+]&lt;/textarea&gt;&lt;button&gt;Process input&lt;/button&gt;&lt;/form&gt;&lt;pre id=&quot;output&quot; role=&quot;status&quot;&gt;&lt;/pre&gt;</code></pre></details><h2>Experiment & build</h2><ol><li>Open the workshop and select JavaScript. Change a single operation, then Run preview.</li><li>Compare the observed result with your prediction. If it differs, trace the value through the exact source line that changed.</li><li>Save the experiment, then Load starter to implement the objective independently. The starter is intentionally incomplete.</li></ol><h2>Test the behavior</h2><p>Run checks in the workshop or open test.html in the downloaded folder. These assertions execute against actual source and DOM state:</p><pre><code>assert(equal(processInput([{&quot;label&quot;: &quot;B&quot;, &quot;at&quot;: &quot;2026-12-14T13:00:00Z&quot;}, {&quot;label&quot;: &quot;A&quot;, &quot;at&quot;: &quot;2026-12-14T12:00:00Z&quot;}]),[{&quot;label&quot;: &quot;A&quot;, &quot;at&quot;: &quot;2026-12-14T12:00:00Z&quot;}, {&quot;label&quot;: &quot;B&quot;, &quot;at&quot;: &quot;2026-12-14T13:00:00Z&quot;}]),&quot;Case 1: sample behavior&quot;);
+assert(equal(processInput([]),[]),&quot;Case 2: independent boundary or alternate input&quot;);
+assert(q(&quot;#output&quot;).textContent===JSON.stringify(processInput(JSON.parse(q(&quot;#input&quot;).value)),null,2),&quot;Rendered output agrees with the actual computation&quot;);</code></pre><h2>Common failure & debugging direction</h2><p>Lexicographic sorting fails when timestamp offsets differ.</p><p>Reproduce the issue with the smallest input or interaction. Identify the first point where actual state differs from expected state. Repair that operation, rerun the supplied checks and add a new check that would catch the regression.</p><h2>Explain & reflect</h2><p>Describe how one input reaches the output. Name the state that changes, the operation that transforms it and the rendering step. Explain why the known pitfall matters. A working result plus this explanation is stronger evidence than a completion click.</p><h2>Independent extension</h2><p>Reject timestamps without an explicit offset.</p><details><summary>Three graduated hints</summary><ol><li>Locate the operation connected to the objective: Sort timestamped events by their absolute instant.</li><li>Preserve the current contract, then put your additional behavior in one small function or event handler.</li><li>Write an exact expected example for the extension and a boundary that triggers this pitfall: Lexicographic sorting fails when timestamp offsets differ.</li></ol></details><h2>Assessment rubric</h2><ul><li>The supplied acceptance examples pass for your current implementation.</li><li>Your extension has at least one additional independently chosen example and a boundary case.</li><li>You can explain the key transformation or state transition without copying the source.</li><li>Interactive controls work by keyboard where applicable; remaining limitations are documented.</li></ul><p><a class="button primary" href="../#project-050">Build this project</a></p><p><a href="../library.html">Browse all 100 project lessons</a></p></main></body></html>

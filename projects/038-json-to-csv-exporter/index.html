@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JSON-to-CSV exporter | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>JSON-to-CSV exporter</h1><p>Export selected JSON fields as quoted CSV.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;fields&quot;: [
+    &quot;name&quot;,
+    &quot;note&quot;
+  ],
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Ada&quot;,
+      &quot;note&quot;: &quot;a,b&quot;
+    }
+  ]
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+</body></html>

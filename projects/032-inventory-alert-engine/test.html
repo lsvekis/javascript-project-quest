@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventory alert engine | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Inventory alert engine</h1><p>Find stock at or below a reorder threshold.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">[
+  {
+    &quot;name&quot;: &quot;Pens&quot;,
+    &quot;stock&quot;: 2,
+    &quot;minimum&quot;: 3,
+    &quot;target&quot;: 10
+  },
+  {
+    &quot;name&quot;: &quot;Pads&quot;,
+    &quot;stock&quot;: 9,
+    &quot;minimum&quot;: 3,
+    &quot;target&quot;: 10
+  }
+]</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>

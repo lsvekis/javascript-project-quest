@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Object field picker | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Object field picker</h1><p>Export only an allowlisted set of fields.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Ada&quot;,
+      &quot;secret&quot;: &quot;hidden&quot;
+    }
+  ],
+  &quot;fields&quot;: [
+    &quot;name&quot;
+  ]
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UTM campaign maker | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>UTM campaign maker</h1><p>Add campaign metadata while preserving other query parameters.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;url&quot;: &quot;https://example.com/?q=js&quot;,
+  &quot;campaign&quot;: {
+    &quot;source&quot;: &quot;newsletter&quot;,
+    &quot;medium&quot;: &quot;email&quot;
+  }
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find-and-replace toolkit | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Find-and-replace toolkit</h1><p>Replace a literal search string without treating it as a regular expression.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;text&quot;: &quot;a.b a.b&quot;,
+  &quot;find&quot;: &quot;a.b&quot;,
+  &quot;replace&quot;: &quot;X&quot;
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>

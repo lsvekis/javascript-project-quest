@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recipe scaler | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Recipe scaler</h1><p>Scale ingredient quantities to a new serving count.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;servings&quot;: 2,
+  &quot;target&quot;: 6,
+  &quot;ingredients&quot;: [
+    {
+      &quot;name&quot;: &quot;rice&quot;,
+      &quot;quantity&quot;: 100
+    }
+  ]
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>

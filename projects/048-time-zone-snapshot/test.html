@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Time zone snapshot | DiscoveryVIP</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Time zone snapshot</h1><p>Compare the same instant in several named time zones.</p><form id="project-form"><label for="input">Sample input (JSON)</label><textarea id="input" spellcheck="false">{
+  &quot;instant&quot;: &quot;2026-12-14T12:00:00Z&quot;,
+  &quot;zones&quot;: [
+    &quot;UTC&quot;,
+    &quot;Asia/Tokyo&quot;
+  ]
+}</textarea><button>Process input</button></form><pre id="output" role="status"></pre>
+<script src="app.js"></script>
+<script src="tests.js"></script></body></html>
